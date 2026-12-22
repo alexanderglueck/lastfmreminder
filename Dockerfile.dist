@@ -1,6 +1,6 @@
 # Production php-fpm image for lastfmreminder. The dev Dockerfile productionized:
 # same php:8.6-fpm base and extensions, Vite assets built
-# in a separate node-20 stage, composer --no-dev, source baked in. Served by the
+# in a separate Node stage, composer --no-dev, source baked in. Served by the
 # nginx image (docker/nginx.Dockerfile); the scheduler reuses this same image.
 
 # syntax=docker/dockerfile:1
@@ -8,7 +8,7 @@
 ########################################
 # Stage 1 — build Vite assets (Vite 7 needs node 20+)
 ########################################
-FROM node:24-bookworm-slim AS assets
+FROM node:26-bookworm-slim AS assets
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
